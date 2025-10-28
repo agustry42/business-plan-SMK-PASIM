@@ -1,0 +1,1507 @@
+<!doctype html>
+<html lang="id">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Program Pembelajaran Proposal Usaha</title>
+  <script src="/_sdk/element_sdk.js"></script>
+  <style>
+        body {
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100%;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+            padding: 40px 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+        }
+
+        .main-title {
+            font-size: 3rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            margin-bottom: 20px;
+        }
+
+        .motivation {
+            font-size: 1.1rem;
+            font-style: italic;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 15px;
+            border-radius: 10px;
+            border-left: 4px solid #ffd700;
+        }
+
+        .content-card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .content-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .section-title {
+            color: #4a5568;
+            font-size: 1.8rem;
+            font-weight: bold;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+
+        .learning-objectives {
+            background: #f7fafc;
+            border-left: 4px solid #4299e1;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+
+        .objectives-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .objectives-list li {
+            padding: 8px 0;
+            position: relative;
+            padding-left: 30px;
+        }
+
+        .objectives-list li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #4299e1;
+            font-weight: bold;
+        }
+
+        .steps-container {
+            display: grid;
+            gap: 20px;
+        }
+
+        .step-item {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            border-left: 5px solid #28a745;
+            transition: all 0.3s ease;
+        }
+
+        .step-item:hover {
+            background: #e8f5e8;
+            transform: translateX(5px);
+        }
+
+        .step-number {
+            background: #28a745;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-right: 15px;
+        }
+
+        .components-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .component-card {
+            background: #fff5f5;
+            border: 2px solid #fed7d7;
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .component-icon {
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        .example-proposal {
+            background: #f0fff4;
+            border: 2px solid #9ae6b4;
+            border-radius: 15px;
+            padding: 25px;
+            margin: 20px 0;
+        }
+
+        .proposal-header {
+            text-align: center;
+            border-bottom: 2px solid #38a169;
+            padding-bottom: 15px;
+            margin-bottom: 20px;
+        }
+
+        .rubrik-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .rubrik-table th,
+        .rubrik-table td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .rubrik-table th {
+            background: #4299e1;
+            color: white;
+            font-weight: bold;
+        }
+
+        .rubrik-table tr:hover {
+            background: #f7fafc;
+        }
+
+        .task-section {
+            background: #fffaf0;
+            border: 2px solid #fbd38d;
+            border-radius: 15px;
+            padding: 25px;
+            margin: 20px 0;
+        }
+
+        .quiz-container {
+            background: #f0f4f8;
+            border-radius: 15px;
+            padding: 30px;
+            margin: 30px 0;
+        }
+
+        /* Navigation Styles */
+        .page-navigation {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 15px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+            backdrop-filter: blur(10px);
+        }
+
+        .nav-button {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            margin: 5px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+        }
+
+        .nav-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .nav-button.active {
+            background: linear-gradient(135deg, #38a169, #2d7d32);
+        }
+
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        /* Proposal Styles */
+        .proposal-document {
+            background: white;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            font-family: 'Times New Roman', serif;
+            line-height: 1.6;
+        }
+
+        .proposal-cover {
+            text-align: center;
+            border-bottom: 3px solid #4299e1;
+            padding-bottom: 30px;
+            margin-bottom: 40px;
+        }
+
+        .proposal-logo {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 20px;
+            background: linear-gradient(135deg, #8B4513, #D2691E);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: white;
+            box-shadow: 0 8px 20px rgba(139, 69, 19, 0.3);
+        }
+
+        .proposal-title {
+            font-size: 2.5rem;
+            color: #2d3748;
+            margin: 20px 0;
+            font-weight: bold;
+        }
+
+        .proposal-subtitle {
+            font-size: 1.2rem;
+            color: #4a5568;
+            font-style: italic;
+            margin-bottom: 30px;
+        }
+
+        .proposal-info {
+            background: #f7fafc;
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 4px solid #4299e1;
+        }
+
+        .proposal-section {
+            margin: 30px 0;
+            padding: 20px 0;
+        }
+
+        .proposal-section h3 {
+            color: #2d3748;
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #e2e8f0;
+        }
+
+        .financial-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background: #f8f9fa;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .financial-table th,
+        .financial-table td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #dee2e6;
+        }
+
+        .financial-table th {
+            background: #4299e1;
+            color: white;
+            font-weight: bold;
+        }
+
+        .financial-table tr:nth-child(even) {
+            background: #ffffff;
+        }
+
+        .highlight-box {
+            background: linear-gradient(135deg, #e6fffa, #b2f5ea);
+            border: 2px solid #38b2ac;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .chart-container {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+            text-align: center;
+        }
+
+        .chart-bar {
+            display: inline-block;
+            width: 40px;
+            margin: 0 10px;
+            background: linear-gradient(to top, #4299e1, #63b3ed);
+            border-radius: 4px 4px 0 0;
+            position: relative;
+        }
+
+        .chart-label {
+            margin-top: 10px;
+            font-size: 0.9rem;
+            font-weight: bold;
+        }
+
+        .swot-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .swot-item {
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .swot-strength {
+            background: #c6f6d5;
+            border: 2px solid #38a169;
+        }
+
+        .swot-weakness {
+            background: #fed7d7;
+            border: 2px solid #e53e3e;
+        }
+
+        .swot-opportunity {
+            background: #bee3f8;
+            border: 2px solid #3182ce;
+        }
+
+        .swot-threat {
+            background: #feebc8;
+            border: 2px solid #d69e2e;
+        }
+
+        @media (max-width: 768px) {
+            .page-navigation {
+                position: relative;
+                top: 0;
+                right: 0;
+                margin-bottom: 20px;
+                text-align: center;
+            }
+            
+            .proposal-document {
+                padding: 20px;
+                margin: 10px;
+            }
+            
+            .proposal-title {
+                font-size: 2rem;
+            }
+            
+            .swot-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .quiz-question {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 15px 0;
+            border-left: 4px solid #4299e1;
+        }
+
+        .quiz-options {
+            list-style: none;
+            padding: 0;
+            margin: 15px 0;
+        }
+
+        .quiz-options li {
+            padding: 10px;
+            margin: 8px 0;
+            background: #f8f9fa;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .quiz-options li:hover {
+            background: #e3f2fd;
+            border-color: #2196f3;
+        }
+
+        .quiz-options li.selected {
+            background: #e8f5e9;
+            border-color: #4caf50;
+        }
+
+        .quiz-options li.correct {
+            background: #c8e6c9;
+            border-color: #4caf50;
+        }
+
+        .quiz-options li.incorrect {
+            background: #ffcdd2;
+            border-color: #f44336;
+        }
+
+        .quiz-button {
+            background: #4299e1;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            margin: 10px 5px;
+        }
+
+        .quiz-button:hover {
+            background: #3182ce;
+            transform: translateY(-2px);
+        }
+
+        .quiz-button:disabled {
+            background: #a0aec0;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .quiz-result {
+            text-align: center;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+
+        .quiz-result.excellent {
+            background: #c6f6d5;
+            color: #22543d;
+            border: 2px solid #38a169;
+        }
+
+        .quiz-result.good {
+            background: #bee3f8;
+            color: #2a4365;
+            border: 2px solid #3182ce;
+        }
+
+        .quiz-result.needs-improvement {
+            background: #feebc8;
+            color: #744210;
+            border: 2px solid #d69e2e;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: #e2e8f0;
+            border-radius: 4px;
+            margin: 20px 0;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #4299e1, #38a169);
+            transition: width 0.3s ease;
+            border-radius: 4px;
+        }
+
+        @media (max-width: 768px) {
+            .main-title {
+                font-size: 2rem;
+            }
+            
+            .container {
+                padding: 10px;
+            }
+            
+            .content-card {
+                padding: 20px;
+            }
+            
+            .components-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+  <script src="https://cdn.tailwindcss.com" type="text/javascript"></script>
+ </head>
+ <body><!-- Navigation Menu -->
+  <div class="page-navigation"><button class="nav-button active" onclick="showPage('page1')">📚 Materi</button> <button class="nav-button" onclick="showPage('page2')">📄 Contoh Proposal</button> <button class="nav-button" onclick="showPage('page3')">🧠 Kuis</button>
+  </div>
+  <div class="container"><!-- Page 1: Learning Materials -->
+   <div id="page1" class="page active"><!-- Header Section -->
+    <header class="header">
+     <h1 class="main-title" id="mainTitle">Membuat Proposal Usaha</h1>
+     <p class="subtitle" id="subtitle">Program Pembelajaran Kewirausahaan untuk Siswa SMK</p>
+     <div class="motivation" id="motivationText">
+      💡 "Setiap pengusaha sukses dimulai dari sebuah ide dan proposal yang baik. Mari wujudkan impian bisnis kalian!"
+     </div>
+    </header><!-- Tujuan Pembelajaran -->
+    <div class="content-card">
+     <h2 class="section-title">
+      <div class="section-icon">
+       🎯
+      </div> Tujuan Pembelajaran</h2>
+     <div class="learning-objectives">
+      <p><strong>Setelah mempelajari materi ini, siswa diharapkan mampu:</strong></p>
+      <ul class="objectives-list">
+       <li>Memahami pengertian dan pentingnya proposal usaha dalam dunia bisnis</li>
+       <li>Mengidentifikasi komponen-komponen utama dalam proposal usaha</li>
+       <li>Menyusun proposal usaha secara sistematis dan terstruktur</li>
+       <li>Menganalisis kelayakan ide bisnis melalui proposal</li>
+       <li>Mempresentasikan proposal usaha dengan percaya diri</li>
+      </ul>
+     </div>
+    </div><!-- Pendahuluan -->
+    <div class="content-card">
+     <h2 class="section-title">
+      <div class="section-icon">
+       📖
+      </div> Pendahuluan: Apa itu Proposal Usaha?</h2>
+     <p><strong>Proposal usaha</strong> adalah dokumen tertulis yang berisi rencana bisnis secara detail, mulai dari ide, strategi, hingga proyeksi keuangan. Proposal ini berfungsi sebagai:</p>
+     <div class="components-grid">
+      <div class="component-card">
+       <div class="component-icon">
+        🗺️
+       </div>
+       <h3>Peta Jalan Bisnis</h3>
+       <p>Memberikan arah yang jelas untuk menjalankan usaha</p>
+      </div>
+      <div class="component-card">
+       <div class="component-icon">
+        💰
+       </div>
+       <h3>Alat Mencari Modal</h3>
+       <p>Meyakinkan investor atau bank untuk memberikan dana</p>
+      </div>
+      <div class="component-card">
+       <div class="component-icon">
+        📊
+       </div>
+       <h3>Analisis Kelayakan</h3>
+       <p>Mengevaluasi potensi keberhasilan bisnis</p>
+      </div>
+     </div>
+     <div style="background: #e6fffa; padding: 20px; border-radius: 10px; border-left: 4px solid #38b2ac; margin: 20px 0;">
+      <h4>💡 Tahukah Kamu?</h4>
+      <p>Perusahaan-perusahaan besar seperti Gojek, Tokopedia, dan Bukalapak semuanya dimulai dari proposal usaha yang menarik! Mereka berhasil meyakinkan investor dengan ide brilian mereka.</p>
+     </div>
+    </div><!-- Langkah-langkah -->
+    <div class="content-card">
+     <h2 class="section-title">
+      <div class="section-icon">
+       📋
+      </div> Langkah-langkah Membuat Proposal Usaha</h2>
+     <div class="steps-container">
+      <div class="step-item"><span class="step-number">1</span>
+       <div>
+        <h4>Riset dan Analisis Pasar</h4>
+        <p>Pelajari target market, kompetitor, dan peluang bisnis yang ada. Gunakan survei, wawancara, atau observasi langsung.</p>
+       </div>
+      </div>
+      <div class="step-item"><span class="step-number">2</span>
+       <div>
+        <h4>Tentukan Konsep Bisnis</h4>
+        <p>Definisikan dengan jelas produk/jasa yang akan ditawarkan, keunikan, dan nilai tambah yang diberikan.</p>
+       </div>
+      </div>
+      <div class="step-item"><span class="step-number">3</span>
+       <div>
+        <h4>Susun Struktur Proposal</h4>
+        <p>Buat kerangka proposal dengan urutan yang logis dan mudah dipahami pembaca.</p>
+       </div>
+      </div>
+      <div class="step-item"><span class="step-number">4</span>
+       <div>
+        <h4>Hitung Proyeksi Keuangan</h4>
+        <p>Buat perhitungan modal, biaya operasional, dan perkiraan keuntungan secara realistis.</p>
+       </div>
+      </div>
+      <div class="step-item"><span class="step-number">5</span>
+       <div>
+        <h4>Review dan Perbaiki</h4>
+        <p>Periksa kembali semua bagian, pastikan data akurat dan bahasa mudah dipahami.</p>
+       </div>
+      </div>
+     </div>
+    </div><!-- Komponen Utama -->
+    <div class="content-card">
+     <h2 class="section-title">
+      <div class="section-icon">
+       🧩
+      </div> Komponen Utama Proposal Usaha</h2>
+     <div class="components-grid">
+      <div class="component-card">
+       <div class="component-icon">
+        📄
+       </div>
+       <h3>Cover &amp; Ringkasan Eksekutif</h3>
+       <p>Halaman depan dan ringkasan singkat seluruh proposal</p>
+      </div>
+      <div class="component-card">
+       <div class="component-icon">
+        🏢
+       </div>
+       <h3>Profil Perusahaan</h3>
+       <p>Visi, misi, dan latar belakang tim pendiri</p>
+      </div>
+      <div class="component-card">
+       <div class="component-icon">
+        📦
+       </div>
+       <h3>Produk/Jasa</h3>
+       <p>Deskripsi detail produk dan keunggulannya</p>
+      </div>
+      <div class="component-card">
+       <div class="component-icon">
+        🎯
+       </div>
+       <h3>Analisis Pasar</h3>
+       <p>Target market, kompetitor, dan peluang bisnis</p>
+      </div>
+      <div class="component-card">
+       <div class="component-icon">
+        📈
+       </div>
+       <h3>Strategi Marketing</h3>
+       <p>Rencana promosi dan penjualan produk</p>
+      </div>
+      <div class="component-card">
+       <div class="component-icon">
+        💵
+       </div>
+       <h3>Proyeksi Keuangan</h3>
+       <p>Modal, biaya, dan perkiraan keuntungan</p>
+      </div>
+     </div>
+    </div><!-- Penutup Motivasi -->
+    <div class="content-card">
+     <div style="text-align: center; background: linear-gradient(135deg, #667eea, #764ba2); color: white; padding: 40px; border-radius: 15px;">
+      <h2>🚀 Saatnya Wujudkan Impian Bisnis Kalian!</h2>
+      <p style="font-size: 1.2rem; margin: 20px 0;">"Jangan takut untuk bermimpi besar! Setiap pengusaha sukses pernah memulai dari nol. Yang membedakan mereka adalah keberanian untuk memulai dan konsistensi dalam menjalankan rencana."</p>
+      <div style="background: rgba(255,255,255,0.2); padding: 20px; border-radius: 10px; margin: 20px 0;">
+       <h3>💪 Tips Sukses untuk Calon Entrepreneur:</h3>
+       <ul style="text-align: left; max-width: 600px; margin: 0 auto;">
+        <li>Mulai dari yang kecil, tapi konsisten</li>
+        <li>Selalu belajar dari kegagalan</li>
+        <li>Jaringan dan kolaborasi dengan orang lain</li>
+        <li>Fokus pada solusi, bukan masalah</li>
+        <li>Berani mengambil risiko yang terukur</li>
+       </ul>
+      </div>
+      <p style="font-style: italic; font-size: 1.1rem;">"Your only limit is your mind. Selamat berwirausaha! 🌟"</p>
+     </div>
+    </div>
+   </div><!-- Page 2: Complete Proposal Example -->
+   <div id="page2" class="page">
+    <div class="proposal-document"><!-- Cover Page -->
+     <div class="proposal-cover">
+      <div class="proposal-logo">
+       ☕
+      </div>
+      <h1 class="proposal-title">KEDAI KOPI SISWA</h1>
+      <p class="proposal-subtitle">"Kopi Berkualitas dengan Harga Terjangkau untuk Generasi Muda"</p>
+      <div class="proposal-info">
+       <p><strong>Disusun oleh:</strong> Tim Entrepreneur SMK PK PASIM Plus Kota Sukabumi</p>
+       <p><strong>Tanggal:</strong> November 2024</p>
+       <p><strong>Lokasi:</strong> Jl. Prana No. 8A Cikole Sukabumi, Jawa Barat</p>
+      </div>
+     </div><!-- Executive Summary -->
+     <div class="proposal-section">
+      <h3>📋 RINGKASAN EKSEKUTIF</h3>
+      <p><strong>Kedai Kopi Siswa</strong> adalah sebuah konsep bisnis kedai kopi yang dirancang khusus untuk memenuhi kebutuhan pelajar, mahasiswa, dan pekerja muda. Dengan mengusung konsep "affordable premium coffee", kami menawarkan kopi berkualitas tinggi dengan harga yang terjangkau untuk kantong pelajar.</p>
+      <div class="highlight-box">
+       <h4>🎯 Visi &amp; Misi</h4>
+       <p><strong>Visi:</strong> Menjadi kedai kopi pilihan utama generasi muda yang mengutamakan kualitas, kenyamanan, dan keterjangkauan.</p>
+       <p><strong>Misi:</strong> Menyediakan kopi berkualitas premium dengan harga terjangkau, menciptakan ruang belajar yang nyaman, dan mendukung produktivitas generasi muda Indonesia.</p>
+      </div>
+     </div><!-- Company Profile -->
+     <div class="proposal-section">
+      <h3>🏢 PROFIL PERUSAHAAN</h3>
+      <p><strong>Nama Usaha:</strong> Kedai Kopi Siswa</p>
+      <p><strong>Bentuk Usaha:</strong> Usaha Dagang (UD)</p>
+      <p><strong>Bidang Usaha:</strong> Food &amp; Beverage</p>
+      <h4>👥 Tim Pendiri</h4>
+      <ul>
+       <li><strong>Ahmad Rizki</strong> - CEO &amp; Founder (Lulusan SMK Tata Boga)</li>
+       <li><strong>Sari Indah</strong> - COO (Lulusan SMK Akuntansi)</li>
+       <li><strong>Budi Santoso</strong> - Head Barista (Bersertifikat Barista Professional)</li>
+      </ul>
+     </div><!-- Products & Services -->
+     <div class="proposal-section">
+      <h3>☕ PRODUK &amp; LAYANAN</h3>
+      <h4>🍵 Menu Minuman</h4>
+      <table class="financial-table">
+       <thead>
+        <tr>
+         <th>Kategori</th>
+         <th>Produk</th>
+         <th>Harga</th>
+        </tr>
+       </thead>
+       <tbody>
+        <tr>
+         <td rowspan="4"><strong>Kopi Panas</strong></td>
+         <td>Espresso</td>
+         <td>Rp 8.000</td>
+        </tr>
+        <tr>
+         <td>Americano</td>
+         <td>Rp 10.000</td>
+        </tr>
+        <tr>
+         <td>Cappuccino</td>
+         <td>Rp 12.000</td>
+        </tr>
+        <tr>
+         <td>Caffe Latte</td>
+         <td>Rp 15.000</td>
+        </tr>
+        <tr>
+         <td rowspan="3"><strong>Kopi Dingin</strong></td>
+         <td>Iced Coffee</td>
+         <td>Rp 12.000</td>
+        </tr>
+        <tr>
+         <td>Cold Brew</td>
+         <td>Rp 15.000</td>
+        </tr>
+        <tr>
+         <td>Frappuccino</td>
+         <td>Rp 18.000</td>
+        </tr>
+        <tr>
+         <td rowspan="3"><strong>Non-Kopi</strong></td>
+         <td>Teh Tarik</td>
+         <td>Rp 8.000</td>
+        </tr>
+        <tr>
+         <td>Chocolate</td>
+         <td>Rp 10.000</td>
+        </tr>
+        <tr>
+         <td>Fresh Juice</td>
+         <td>Rp 12.000</td>
+        </tr>
+       </tbody>
+      </table>
+      <h4>🍞 Menu Makanan</h4>
+      <ul>
+       <li>Roti Bakar (Rp 5.000 - 8.000)</li>
+       <li>Sandwich (Rp 12.000 - 18.000)</li>
+       <li>Pasta (Rp 15.000 - 22.000)</li>
+       <li>Snack Tradisional (Rp 3.000 - 6.000)</li>
+      </ul>
+      <div class="highlight-box">
+       <h4>✨ Keunggulan Produk</h4>
+       <ul>
+        <li>Menggunakan biji kopi premium dari petani lokal</li>
+        <li>Harga 30% lebih murah dari kompetitor</li>
+        <li>Porsi yang pas untuk pelajar</li>
+        <li>Menu sehat dan bergizi</li>
+       </ul>
+      </div>
+     </div><!-- Market Analysis -->
+     <div class="proposal-section">
+      <h3>📊 ANALISIS PASAR</h3>
+      <h4>🎯 Target Market</h4>
+      <ul>
+       <li><strong>Primer:</strong> Pelajar SMA &amp; SMK (usia 15-18 tahun)</li>
+       <li><strong>Sekunder:</strong> Mahasiswa (usia 18-25 tahun)</li>
+       <li><strong>Tersier:</strong> Pekerja muda (usia 22-30 tahun)</li>
+      </ul>
+      <div class="chart-container">
+       <h4>📈 Proyeksi Pertumbuhan Pasar Kopi Indonesia</h4>
+       <div style="display: flex; justify-content: center; align-items: end; height: 200px; gap: 20px;">
+        <div>
+         <div class="chart-bar" style="height: 80px;"></div>
+         <div class="chart-label">
+          2022<br>
+          8.2%
+         </div>
+        </div>
+        <div>
+         <div class="chart-bar" style="height: 120px;"></div>
+         <div class="chart-label">
+          2023<br>
+          12.5%
+         </div>
+        </div>
+        <div>
+         <div class="chart-bar" style="height: 160px;"></div>
+         <div class="chart-label">
+          2024<br>
+          15.8%
+         </div>
+        </div>
+        <div>
+         <div class="chart-bar" style="height: 180px;"></div>
+         <div class="chart-label">
+          2025<br>
+          18.2%
+         </div>
+        </div>
+       </div>
+       <p><em>Sumber: Asosiasi Kopi Indonesia (AEKI)</em></p>
+      </div>
+      <h4>🏪 Analisis Kompetitor</h4>
+      <table class="financial-table">
+       <thead>
+        <tr>
+         <th>Kompetitor</th>
+         <th>Harga Rata-rata</th>
+         <th>Target Market</th>
+         <th>Keunggulan</th>
+        </tr>
+       </thead>
+       <tbody>
+        <tr>
+         <td>Starbucks</td>
+         <td>Rp 35.000 - 50.000</td>
+         <td>Kelas menengah atas</td>
+         <td>Brand internasional</td>
+        </tr>
+        <tr>
+         <td>Janji Jiwa</td>
+         <td>Rp 15.000 - 25.000</td>
+         <td>Milenial</td>
+         <td>Marketing digital kuat</td>
+        </tr>
+        <tr>
+         <td>Warung Kopi Lokal</td>
+         <td>Rp 5.000 - 10.000</td>
+         <td>Masyarakat umum</td>
+         <td>Harga murah</td>
+        </tr>
+       </tbody>
+      </table>
+      <h4>📋 Analisis SWOT</h4>
+      <div class="swot-grid">
+       <div class="swot-item swot-strength">
+        <h5>💪 STRENGTHS</h5>
+        <ul style="text-align: left;">
+         <li>Harga terjangkau</li>
+         <li>Lokasi strategis</li>
+         <li>Tim berpengalaman</li>
+         <li>Konsep unik</li>
+        </ul>
+       </div>
+       <div class="swot-item swot-weakness">
+        <h5>⚠️ WEAKNESSES</h5>
+        <ul style="text-align: left;">
+         <li>Brand baru</li>
+         <li>Modal terbatas</li>
+         <li>Belum ada sistem</li>
+         <li>SDM terbatas</li>
+        </ul>
+       </div>
+       <div class="swot-item swot-opportunity">
+        <h5>🚀 OPPORTUNITIES</h5>
+        <ul style="text-align: left;">
+         <li>Pasar kopi tumbuh</li>
+         <li>Tren coffee culture</li>
+         <li>Dukungan pemerintah</li>
+         <li>Media sosial</li>
+        </ul>
+       </div>
+       <div class="swot-item swot-threat">
+        <h5>⚡ THREATS</h5>
+        <ul style="text-align: left;">
+         <li>Kompetitor besar</li>
+         <li>Fluktuasi harga bahan</li>
+         <li>Perubahan selera</li>
+         <li>Regulasi pemerintah</li>
+        </ul>
+       </div>
+      </div>
+     </div><!-- Marketing Strategy -->
+     <div class="proposal-section">
+      <h3>📢 STRATEGI PEMASARAN</h3>
+      <h4>🎯 Marketing Mix (4P)</h4>
+      <ul>
+       <li><strong>Product:</strong> Kopi berkualitas premium dengan harga terjangkau</li>
+       <li><strong>Price:</strong> Penetration pricing strategy (harga 30% lebih murah)</li>
+       <li><strong>Place:</strong> Lokasi dekat sekolah/kampus dengan akses mudah</li>
+       <li><strong>Promotion:</strong> Digital marketing, word of mouth, event sponsorship</li>
+      </ul>
+      <h4>📱 Strategi Digital Marketing</h4>
+      <div class="components-grid">
+       <div class="component-card">
+        <div class="component-icon">
+         📸
+        </div>
+        <h4>Instagram</h4>
+        <p>Konten visual menarik, story interaktif, influencer collaboration</p>
+       </div>
+       <div class="component-card">
+        <div class="component-icon">
+         🎵
+        </div>
+        <h4>TikTok</h4>
+        <p>Video viral, challenge, behind the scenes</p>
+       </div>
+       <div class="component-card">
+        <div class="component-icon">
+         💬
+        </div>
+        <h4>WhatsApp</h4>
+        <p>Grup komunitas, broadcast promo, customer service</p>
+       </div>
+      </div>
+     </div><!-- Financial Projection -->
+     <div class="proposal-section">
+      <h3>💰 PROYEKSI KEUANGAN</h3>
+      <h4>💵 Modal Awal</h4>
+      <table class="financial-table">
+       <thead>
+        <tr>
+         <th>Komponen</th>
+         <th>Jumlah</th>
+         <th>Harga Satuan</th>
+         <th>Total</th>
+        </tr>
+       </thead>
+       <tbody>
+        <tr>
+         <td>Sewa Tempat (6 bulan)</td>
+         <td>1</td>
+         <td>Rp 8.000.000</td>
+         <td>Rp 8.000.000</td>
+        </tr>
+        <tr>
+         <td>Renovasi &amp; Dekorasi</td>
+         <td>1</td>
+         <td>Rp 5.000.000</td>
+         <td>Rp 5.000.000</td>
+        </tr>
+        <tr>
+         <td>Mesin Espresso</td>
+         <td>1</td>
+         <td>Rp 4.000.000</td>
+         <td>Rp 4.000.000</td>
+        </tr>
+        <tr>
+         <td>Peralatan Lainnya</td>
+         <td>1</td>
+         <td>Rp 3.000.000</td>
+         <td>Rp 3.000.000</td>
+        </tr>
+        <tr>
+         <td>Stok Awal</td>
+         <td>1</td>
+         <td>Rp 2.000.000</td>
+         <td>Rp 2.000.000</td>
+        </tr>
+        <tr>
+         <td>Modal Kerja</td>
+         <td>1</td>
+         <td>Rp 3.000.000</td>
+         <td>Rp 3.000.000</td>
+        </tr>
+        <tr style="background: #e8f5e9; font-weight: bold;">
+         <td colspan="3"><strong>TOTAL MODAL AWAL</strong></td>
+         <td><strong>Rp 25.000.000</strong></td>
+        </tr>
+       </tbody>
+      </table>
+      <h4>📊 Proyeksi Pendapatan &amp; Keuntungan (Per Bulan)</h4>
+      <table class="financial-table">
+       <thead>
+        <tr>
+         <th>Keterangan</th>
+         <th>Jumlah</th>
+        </tr>
+       </thead>
+       <tbody>
+        <tr>
+         <td>Rata-rata Customer per Hari</td>
+         <td>50 orang</td>
+        </tr>
+        <tr>
+         <td>Rata-rata Pembelian per Customer</td>
+         <td>Rp 20.000</td>
+        </tr>
+        <tr>
+         <td>Omzet per Hari</td>
+         <td>Rp 1.000.000</td>
+        </tr>
+        <tr style="background: #e3f2fd;">
+         <td><strong>Omzet per Bulan (25 hari)</strong></td>
+         <td><strong>Rp 25.000.000</strong></td>
+        </tr>
+        <tr>
+         <td>Biaya Bahan Baku (40%)</td>
+         <td>Rp 10.000.000</td>
+        </tr>
+        <tr>
+         <td>Biaya Operasional</td>
+         <td>Rp 7.500.000</td>
+        </tr>
+        <tr>
+         <td>Gaji Karyawan</td>
+         <td>Rp 3.000.000</td>
+        </tr>
+        <tr style="background: #fff3e0;">
+         <td><strong>Total Biaya</strong></td>
+         <td><strong>Rp 20.500.000</strong></td>
+        </tr>
+        <tr style="background: #e8f5e9; font-weight: bold;">
+         <td><strong>KEUNTUNGAN BERSIH</strong></td>
+         <td><strong>Rp 4.500.000</strong></td>
+        </tr>
+       </tbody>
+      </table>
+      <div class="highlight-box">
+       <h4>📈 Break Even Point (BEP)</h4>
+       <p><strong>BEP = Modal Awal ÷ Keuntungan per Bulan</strong></p>
+       <p><strong>BEP = Rp 25.000.000 ÷ Rp 4.500.000 = 5.6 bulan</strong></p>
+       <p>Artinya, usaha akan balik modal dalam waktu <strong>6 bulan</strong>.</p>
+      </div>
+     </div><!-- Risk Analysis -->
+     <div class="proposal-section">
+      <h3>⚠️ ANALISIS RISIKO &amp; MITIGASI</h3>
+      <table class="financial-table">
+       <thead>
+        <tr>
+         <th>Risiko</th>
+         <th>Dampak</th>
+         <th>Mitigasi</th>
+        </tr>
+       </thead>
+       <tbody>
+        <tr>
+         <td>Kompetitor baru</td>
+         <td>Penurunan customer</td>
+         <td>Inovasi produk, loyalty program</td>
+        </tr>
+        <tr>
+         <td>Kenaikan harga bahan</td>
+         <td>Margin keuntungan turun</td>
+         <td>Kontrak jangka panjang dengan supplier</td>
+        </tr>
+        <tr>
+         <td>Perubahan selera konsumen</td>
+         <td>Produk tidak laku</td>
+         <td>Riset pasar berkala, menu seasonal</td>
+        </tr>
+        <tr>
+         <td>Masalah kualitas</td>
+         <td>Reputasi buruk</td>
+         <td>SOP ketat, training berkala</td>
+        </tr>
+       </tbody>
+      </table>
+     </div><!-- Implementation Timeline -->
+     <div class="proposal-section">
+      <h3>📅 TIMELINE IMPLEMENTASI</h3>
+      <div class="steps-container">
+       <div class="step-item"><span class="step-number">1</span>
+        <div>
+         <h4>Bulan 1: Persiapan</h4>
+         <p>Pencarian lokasi, pengurusan izin, desain interior</p>
+        </div>
+       </div>
+       <div class="step-item"><span class="step-number">2</span>
+        <div>
+         <h4>Bulan 2: Setup</h4>
+         <p>Renovasi, pembelian equipment, recruitment</p>
+        </div>
+       </div>
+       <div class="step-item"><span class="step-number">3</span>
+        <div>
+         <h4>Bulan 3: Soft Opening</h4>
+         <p>Training karyawan, uji coba menu, marketing campaign</p>
+        </div>
+       </div>
+       <div class="step-item"><span class="step-number">4</span>
+        <div>
+         <h4>Bulan 4: Grand Opening</h4>
+         <p>Launching resmi, event promosi, evaluasi</p>
+        </div>
+       </div>
+      </div>
+     </div><!-- Conclusion -->
+     <div class="proposal-section">
+      <h3>🎯 KESIMPULAN</h3>
+      <p>Kedai Kopi Siswa memiliki potensi besar untuk berkembang di pasar yang terus tumbuh. Dengan konsep yang tepat sasaran, strategi pemasaran yang efektif, dan manajemen keuangan yang baik, usaha ini diproyeksikan akan mencapai break even point dalam 6 bulan dan memberikan keuntungan yang stabil.</p>
+      <div class="highlight-box">
+       <h4>🚀 Proyeksi 3 Tahun ke Depan</h4>
+       <ul>
+        <li><strong>Tahun 1:</strong> Stabilisasi operasional, ROI 18%</li>
+        <li><strong>Tahun 2:</strong> Ekspansi menu, ROI 25%</li>
+        <li><strong>Tahun 3:</strong> Buka cabang kedua, ROI 35%</li>
+       </ul>
+      </div>
+      <p style="text-align: center; font-style: italic; margin-top: 30px;"><strong>"Dengan dukungan yang tepat, Kedai Kopi Siswa siap menjadi pilihan utama generasi muda untuk menikmati kopi berkualitas dengan harga terjangkau."</strong></p>
+     </div><!-- Footer -->
+     <div style="border-top: 2px solid #e2e8f0; margin-top: 40px; padding-top: 20px; text-align: center; color: #4a5568; font-size: 0.9rem;">
+      <p><strong>© 2025 SMK PK PASIM Plus Kota Sukabumi</strong></p>
+      <p><em>Kreatif, Inovasi dan Kewirausahaan</em></p>
+      <div style="margin: 15px 0;">
+       <p>🌐 <a href="https://pasimcreativeschool.com/" target="_blank" rel="noopener noreferrer" style="color: #4299e1; text-decoration: none;">pasimcreativeschool.com</a></p>
+       <p>📱 <a href="https://www.instagram.com/smkpasim.official/" target="_blank" rel="noopener noreferrer" style="color: #4299e1; text-decoration: none;">@smkpasim.official</a></p>
+      </div>
+      <p style="font-size: 0.8rem; color: #718096; margin-top: 15px;">Jl. Prana No. 8A Cikole Sukabumi, Jawa Barat</p>
+     </div>
+    </div>
+   </div><!-- Page 3: Quiz -->
+   <div id="page3" class="page">
+    <div class="content-card">
+     <div class="quiz-container">
+      <h2 class="section-title">
+       <div class="section-icon">
+        🧠
+       </div> Kuis Evaluasi Pemahaman</h2>
+      <div class="progress-bar">
+       <div class="progress-fill" id="progressBar" style="width: 0%"></div>
+      </div>
+      <div id="quizContent"><!-- Quiz questions will be inserted here -->
+      </div>
+      <div style="text-align: center; margin: 20px 0;"><button class="quiz-button" id="nextBtn" onclick="nextQuestion()" disabled>Soal Berikutnya</button> <button class="quiz-button" id="finishBtn" onclick="finishQuiz()" style="display: none;">Selesai Kuis</button> <button class="quiz-button" id="restartBtn" onclick="restartQuiz()" style="display: none;">Ulangi Kuis</button>
+      </div>
+      <div id="quizResult" style="display: none;"></div>
+     </div>
+    </div>
+   </div>
+  </div>
+  <script>
+        // Quiz data
+        const quizData = [
+            {
+                question: "Apa fungsi utama dari proposal usaha?",
+                options: [
+                    "Hanya untuk memenuhi tugas sekolah",
+                    "Sebagai peta jalan bisnis dan alat mencari modal",
+                    "Untuk membuat laporan keuangan",
+                    "Sebagai dokumen legal perusahaan"
+                ],
+                correct: 1
+            },
+            {
+                question: "Komponen mana yang TIDAK termasuk dalam proposal usaha?",
+                options: [
+                    "Analisis pasar",
+                    "Proyeksi keuangan",
+                    "Laporan pajak tahunan",
+                    "Strategi marketing"
+                ],
+                correct: 2
+            },
+            {
+                question: "Langkah pertama dalam membuat proposal usaha adalah:",
+                options: [
+                    "Menghitung modal",
+                    "Membuat logo perusahaan",
+                    "Riset dan analisis pasar",
+                    "Mencari investor"
+                ],
+                correct: 2
+            },
+            {
+                question: "Target market yang tepat untuk 'Kedai Kopi Siswa' adalah:",
+                options: [
+                    "Eksekutif perusahaan",
+                    "Pelajar, mahasiswa, dan pekerja muda",
+                    "Ibu rumah tangga",
+                    "Pensiunan"
+                ],
+                correct: 1
+            },
+            {
+                question: "Break Even Point dalam contoh 'Kedai Kopi Siswa' adalah:",
+                options: [
+                    "3 bulan",
+                    "6 bulan",
+                    "12 bulan",
+                    "18 bulan"
+                ],
+                correct: 1
+            },
+            {
+                question: "Aspek penilaian dengan bobot tertinggi dalam rubrik adalah:",
+                options: [
+                    "Inovasi & Kreativitas (15%)",
+                    "Presentasi & Komunikasi (15%)",
+                    "Kelengkapan Komponen (25%)",
+                    "Analisis Pasar (20%)"
+                ],
+                correct: 2
+            },
+            {
+                question: "Manfaat membuat proposal usaha bagi siswa SMK adalah:",
+                options: [
+                    "Hanya untuk mendapat nilai bagus",
+                    "Melatih kemampuan berpikir sistematis dan analitis",
+                    "Memenuhi syarat kelulusan",
+                    "Menghabiskan waktu luang"
+                ],
+                correct: 1
+            },
+            {
+                question: "Dalam analisis kompetitor, hal yang perlu diperhatikan adalah:",
+                options: [
+                    "Hanya harga produk kompetitor",
+                    "Kelemahan kompetitor saja",
+                    "Kekuatan, kelemahan, dan strategi kompetitor",
+                    "Lokasi kompetitor saja"
+                ],
+                correct: 2
+            },
+            {
+                question: "Modal awal untuk 'Kedai Kopi Siswa' dalam contoh adalah:",
+                options: [
+                    "Rp 15.000.000",
+                    "Rp 25.000.000",
+                    "Rp 35.000.000",
+                    "Rp 45.000.000"
+                ],
+                correct: 1
+            },
+            {
+                question: "Sikap yang harus dimiliki calon entrepreneur adalah:",
+                options: [
+                    "Takut mengambil risiko",
+                    "Mudah menyerah saat gagal",
+                    "Berani mengambil risiko terukur dan konsisten",
+                    "Selalu menunggu kondisi sempurna"
+                ],
+                correct: 2
+            }
+        ];
+
+        let currentQuestion = 0;
+        let score = 0;
+        let selectedAnswers = [];
+        let quizCompleted = false;
+
+        // Element SDK Configuration
+        const defaultConfig = {
+            main_title: "Membuat Proposal Usaha",
+            subtitle: "Program Pembelajaran Kewirausahaan untuk Siswa SMK",
+            motivation_text: "💡 \"Setiap pengusaha sukses dimulai dari sebuah ide dan proposal yang baik. Mari wujudkan impian bisnis kalian!\""
+        };
+
+        const element = {
+            defaultConfig: defaultConfig,
+            onConfigChange: async (config) => {
+                const mainTitle = document.getElementById('mainTitle');
+                const subtitle = document.getElementById('subtitle');
+                const motivationText = document.getElementById('motivationText');
+                
+                if (mainTitle) {
+                    mainTitle.textContent = config.main_title || defaultConfig.main_title;
+                }
+                if (subtitle) {
+                    subtitle.textContent = config.subtitle || defaultConfig.subtitle;
+                }
+                if (motivationText) {
+                    motivationText.innerHTML = config.motivation_text || defaultConfig.motivation_text;
+                }
+            },
+            mapToCapabilities: (config) => ({
+                recolorables: [],
+                borderables: [],
+                fontEditable: undefined,
+                fontSizeable: undefined
+            }),
+            mapToEditPanelValues: (config) => new Map([
+                ["main_title", config.main_title || defaultConfig.main_title],
+                ["subtitle", config.subtitle || defaultConfig.subtitle],
+                ["motivation_text", config.motivation_text || defaultConfig.motivation_text]
+            ])
+        };
+
+        // Initialize Element SDK
+        if (window.elementSdk) {
+            window.elementSdk.init(element);
+        }
+
+        function displayQuestion() {
+            const quizContent = document.getElementById('quizContent');
+            const question = quizData[currentQuestion];
+            
+            quizContent.innerHTML = `
+                <div class="quiz-question">
+                    <h3>Soal ${currentQuestion + 1} dari ${quizData.length}</h3>
+                    <p><strong>${question.question}</strong></p>
+                    <ul class="quiz-options" id="options">
+                        ${question.options.map((option, index) => 
+                            `<li onclick="selectAnswer(${index})" data-index="${index}">${String.fromCharCode(65 + index)}. ${option}</li>`
+                        ).join('')}
+                    </ul>
+                </div>
+            `;
+            
+            updateProgress();
+            document.getElementById('nextBtn').disabled = true;
+        }
+
+        function selectAnswer(index) {
+            const options = document.querySelectorAll('#options li');
+            options.forEach(option => option.classList.remove('selected'));
+            options[index].classList.add('selected');
+            
+            selectedAnswers[currentQuestion] = index;
+            document.getElementById('nextBtn').disabled = false;
+        }
+
+        function nextQuestion() {
+            if (selectedAnswers[currentQuestion] === quizData[currentQuestion].correct) {
+                score++;
+            }
+            
+            currentQuestion++;
+            
+            if (currentQuestion < quizData.length) {
+                displayQuestion();
+            } else {
+                showResults();
+            }
+        }
+
+        function showResults() {
+            const quizContent = document.getElementById('quizContent');
+            const percentage = Math.round((score / quizData.length) * 100);
+            
+            let resultClass = '';
+            let resultMessage = '';
+            
+            if (percentage >= 80) {
+                resultClass = 'excellent';
+                resultMessage = '🎉 Luar biasa! Kalian sudah memahami materi dengan sangat baik!';
+            } else if (percentage >= 60) {
+                resultClass = 'good';
+                resultMessage = '👍 Bagus! Kalian cukup memahami materi, tapi masih bisa ditingkatkan lagi.';
+            } else {
+                resultClass = 'needs-improvement';
+                resultMessage = '📚 Perlu belajar lagi ya! Coba baca ulang materi dan diskusi dengan teman.';
+            }
+            
+            quizContent.innerHTML = `
+                <div class="quiz-result ${resultClass}">
+                    <h3>Hasil Kuis Kalian</h3>
+                    <p>Skor: ${score} dari ${quizData.length} (${percentage}%)</p>
+                    <p>${resultMessage}</p>
+                </div>
+                
+                <div style="background: #f8f9fa; padding: 20px; border-radius: 10px; margin: 20px 0;">
+                    <h4>📝 Pembahasan Jawaban:</h4>
+                    ${quizData.map((q, index) => `
+                        <div style="margin: 15px 0; padding: 15px; background: white; border-radius: 8px; border-left: 4px solid ${selectedAnswers[index] === q.correct ? '#4caf50' : '#f44336'};">
+                            <p><strong>Soal ${index + 1}:</strong> ${q.question}</p>
+                            <p><strong>Jawaban Benar:</strong> ${String.fromCharCode(65 + q.correct)}. ${q.options[q.correct]}</p>
+                            ${selectedAnswers[index] !== q.correct ? `<p><strong>Jawaban Kalian:</strong> ${String.fromCharCode(65 + selectedAnswers[index])}. ${q.options[selectedAnswers[index]]}</p>` : ''}
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+            
+            document.getElementById('nextBtn').style.display = 'none';
+            document.getElementById('finishBtn').style.display = 'none';
+            document.getElementById('restartBtn').style.display = 'inline-block';
+            
+            updateProgress();
+            quizCompleted = true;
+        }
+
+        function finishQuiz() {
+            showResults();
+        }
+
+        function restartQuiz() {
+            currentQuestion = 0;
+            score = 0;
+            selectedAnswers = [];
+            quizCompleted = false;
+            
+            document.getElementById('nextBtn').style.display = 'inline-block';
+            document.getElementById('finishBtn').style.display = 'none';
+            document.getElementById('restartBtn').style.display = 'none';
+            
+            displayQuestion();
+        }
+
+        function updateProgress() {
+            const progress = quizCompleted ? 100 : (currentQuestion / quizData.length) * 100;
+            document.getElementById('progressBar').style.width = progress + '%';
+        }
+
+        // Page Navigation Functions
+        function showPage(pageId) {
+            // Hide all pages
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(page => page.classList.remove('active'));
+            
+            // Show selected page
+            document.getElementById(pageId).classList.add('active');
+            
+            // Update navigation buttons
+            const navButtons = document.querySelectorAll('.nav-button');
+            navButtons.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            // Reset quiz if switching to quiz page
+            if (pageId === 'page3' && quizCompleted) {
+                restartQuiz();
+            }
+        }
+
+        // Initialize quiz
+        displayQuestion();
+    </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9957819d2315659e',t:'MTc2MTYyMzgxOC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
